@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Katalog seriali</title>
+    <link rel="stylesheet" th:href="@{/catalog.css}">
+</head>
+<body>
+<main class="page">
+    <header class="page-header">
+        <h1>Katalog seriali</h1>
+        <a class="button" th:href="@{/serials/new}">Dodaj serial</a>
+    </header>
+    <p class="panel empty" th:if="${#lists.isEmpty(serials)}">Katalog jest pusty. Dodaj pierwszy serial.</p>
+    <div class="panel table-wrap" th:unless="${#lists.isEmpty(serials)}" tabindex="0" role="region" aria-label="Lista seriali">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Tytuł</th>
+                <th scope="col">Gatunek</th>
+                <th scope="col">Premiera</th>
+                <th scope="col">Sezony</th>
+                <th scope="col">Obejrzany</th>
+                <th scope="col">Akcje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="serial : ${serials}">
+                <th scope="row" th:text="${serial.title}"></th>
+                <td th:text="${serial.genre}"></td>
+                <td th:text="${serial.releaseDate}"></td>
+                <td th:text="${serial.seasons}"></td>
+                <td><span class="status" th:classappend="${serial.seen} ? 'status-seen' : ''" th:text="${serial.seen ? 'Tak' : 'Nie'}"></span></td>
+                <td>
+                    <div class="row-actions">
+                        <a th:href="@{/serials/{id}/edit(id=${serial.id})}" th:aria-label="|Edytuj ${serial.title}|">Edytuj</a>
+                        <a class="danger-link" th:href="@{/serials/{id}/delete(id=${serial.id})}" th:aria-label="|Usuń ${serial.title}|">Usuń</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

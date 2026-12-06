@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuń serial</title>
+    <link rel="stylesheet" th:href="@{/catalog.css}">
+</head>
+<body>
+<main class="page page-narrow">
+    <header class="page-header"><h1>Usuń serial</h1></header>
+    <section class="panel card">
+        <p>Czy usunąć serial <strong th:text="${serial.title}"></strong>?</p>
+        <form class="row-actions" method="post">
+            <button type="submit" class="button button-danger">Usuń</button>
+            <a th:href="@{/serials}">Anuluj</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

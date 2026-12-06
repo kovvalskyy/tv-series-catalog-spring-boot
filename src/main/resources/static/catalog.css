@@ -1,0 +1,101 @@
+:root {
+    color: #172534;
+    background: #edf2f6;
+    font: 1rem/1.5 system-ui, sans-serif;
+    --primary: #174b72;
+    --line: #dce5ed;
+    --danger: #a12637;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+
+.page {
+    width: min(100% - 2rem, 66rem);
+    margin: clamp(2rem, 7vw, 5rem) auto;
+}
+
+.page-narrow { max-width: 34rem; }
+
+.page-header, .row-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-header {
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    box-shadow: 0 .25rem 1rem #193b5410;
+}
+
+.card, .empty { padding: clamp(1rem, 4vw, 1.75rem); }
+.card > p:first-child { margin-top: 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; }
+thead { background: #f5f8fb; color: #3c5267; }
+tbody tr { border-top: 1px solid var(--line); }
+tbody tr:hover { background: #f9fbfd; }
+
+.status {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: 1rem;
+    background: #eef1f5;
+    color: #405064;
+    font-size: .875rem;
+}
+
+.status-seen { background: #e2f4ea; color: #17593a; }
+
+a { color: var(--primary); text-underline-offset: .15em; }
+.danger-link, .field-error { color: var(--danger); }
+
+.button {
+    display: inline-block;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: .5rem;
+    background: var(--primary);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover { background: #103653; }
+.button-danger { background: var(--danger); }
+.button-danger:hover { background: #7e1927; }
+
+.field { display: grid; gap: .35rem; margin-bottom: 1.15rem; }
+.field label { font-weight: 600; }
+
+.field input, .field select {
+    width: 100%;
+    min-width: 0;
+    padding: .55rem .65rem;
+    border: 1px solid #97aabd;
+    border-radius: .4rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.field-error { font-size: .9rem; }
+:focus-visible { outline: 2px solid #2876a9; outline-offset: 3px; }

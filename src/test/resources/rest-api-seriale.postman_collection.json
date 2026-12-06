@@ -1,0 +1,320 @@
+{
+  "info": {
+    "_postman_id": "b216e5e3-8be4-40c5-8f4c-0bdc842bb140",
+    "name": "rest-api-seriale",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54195218",
+    "_collection_link": "https://go.postman.co/collection/54195218-b216e5e3-8be4-40c5-8f4c-0bdc842bb140?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "pobieranie-seriali",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status to 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Odpowiedź zawiera tablicę seriali\", function () {\r",
+              "    const serials = pm.response.json();\r",
+              "    pm.expect(serials).to.be.an(\"array\");\r",
+              "    pm.expect(serials.length).to.be.at.least(3);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/serials",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "serials"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "tworzenie-serialu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status to 201 Created\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Odpowiedź zawiera dodany serial z UUID\", function () {\r",
+              "    const serial = pm.response.json();\r",
+              "\r",
+              "    pm.expect(serial.title).to.equal(\"Serial testowy\");\r",
+              "    pm.expect(serial.id).to.match(\r",
+              "        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i\r",
+              "    );\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Location wskazuje adres nowego serialu\", function () {\r",
+              "    const serial = pm.response.json();\r",
+              "    const location = pm.response.headers.get(\"Location\");\r",
+              "\r",
+              "    pm.expect(location).to.equal(\r",
+              "        \"http://localhost:8080/api/serials/\" + serial.id\r",
+              "    );\r",
+              "});\r",
+              "\r",
+              "if (pm.response.code === 201) {\r",
+              "    pm.collectionVariables.set(\"serialId\", pm.response.json().id);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Serial testowy\",\r\n  \"genre\": \"Komedia\",\r\n  \"releaseYear\": 2024,\r\n  \"seasons\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/serials",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "serials"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "pobieranie-po-id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status to 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Odpowiedź zawiera serial utworzony przez POST\", function () {\r",
+              "    const serial = pm.response.json();\r",
+              "\r",
+              "    pm.expect(serial.id).to.equal(pm.collectionVariables.get(\"serialId\"));\r",
+              "    pm.expect(serial.title).to.equal(\"Serial testowy\");\r",
+              "    pm.expect(serial.genre).to.equal(\"Komedia\");\r",
+              "    pm.expect(serial.releaseYear).to.equal(2024);\r",
+              "    pm.expect(serial.seasons).to.equal(2);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/serials/{{serialId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "serials",
+            "{{serialId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "edycja-serialu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status to 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Serial ma zmienione dane i zachowuje ID\", function () {\r",
+              "    const serial = pm.response.json();\r",
+              "\r",
+              "    pm.expect(serial.id).to.equal(pm.collectionVariables.get(\"serialId\"));\r",
+              "    pm.expect(serial.title).to.equal(\"Serial testowy po edycji\");\r",
+              "    pm.expect(serial.genre).to.equal(\"Komedia\");\r",
+              "    pm.expect(serial.releaseYear).to.equal(2024);\r",
+              "    pm.expect(serial.seasons).to.equal(3);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Serial testowy po edycji\",\r\n  \"genre\": \"Komedia\",\r\n  \"releaseYear\": 2024,\r\n  \"seasons\": 3\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/serials/{{serialId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "serials",
+            "{{serialId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "usuniecie-serialu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status to 204 No Content\", function () {\r",
+              "    pm.response.to.have.status(204);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Odpowiedź ma puste body\", function () {\r",
+              "    pm.expect(pm.response.text()).to.equal(\"\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/serials/{{serialId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "serials",
+            "{{serialId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "pobierz-usuniety-serial",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status to 404 Not Found\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Komunikat błędu wskazuje usunięty serial\", function () {\r",
+              "    const error = pm.response.json();\r",
+              "    const id = pm.collectionVariables.get(\"serialId\");\r",
+              "\r",
+              "    pm.expect(error.detail).to.equal(\"Nie znaleziono serialu o ID: \" + id);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/serials/{{serialId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "serials",
+            "{{serialId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "serialId",
+      "value": ""
+    }
+  ]
+}

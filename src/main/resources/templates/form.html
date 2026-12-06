@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formularz serialu</title>
+    <link rel="stylesheet" th:href="@{/catalog.css}">
+</head>
+<body>
+<main class="page page-narrow">
+    <header class="page-header"><h1>Formularz serialu</h1></header>
+    <form class="panel card" method="post" th:object="${form}">
+        <div class="field">
+            <label for="title">Tytuł</label>
+            <input type="text" th:field="*{title}" th:aria-describedby="${#fields.hasErrors('title')} ? 'title-error' : null">
+            <span class="field-error" id="title-error" th:errors="*{title}"></span>
+        </div>
+        <div class="field">
+            <label for="genre">Gatunek</label>
+            <input type="text" th:field="*{genre}" th:aria-describedby="${#fields.hasErrors('genre')} ? 'genre-error' : null">
+            <span class="field-error" id="genre-error" th:errors="*{genre}"></span>
+        </div>
+        <div class="field">
+            <label for="releaseDate">Data premiery</label>
+            <input type="date" th:field="*{releaseDate}" th:aria-describedby="${#fields.hasErrors('releaseDate')} ? 'date-error' : null">
+            <span class="field-error" id="date-error" th:errors="*{releaseDate}"></span>
+        </div>
+        <div class="field">
+            <label for="seasons">Liczba sezonów</label>
+            <input type="number" th:field="*{seasons}" th:aria-describedby="${#fields.hasErrors('seasons')} ? 'seasons-error' : null">
+            <span class="field-error" id="seasons-error" th:errors="*{seasons}"></span>
+        </div>
+        <div class="field">
+            <label for="seen">Obejrzany</label>
+            <select th:field="*{seen}" th:aria-describedby="${#fields.hasErrors('seen')} ? 'seen-error' : null">
+                <option value="">Wybierz</option>
+                <option value="true">Tak</option>
+                <option value="false">Nie</option>
+            </select>
+            <span class="field-error" id="seen-error" th:errors="*{seen}"></span>
+        </div>
+        <div class="row-actions">
+            <button type="submit" class="button">Zapisz</button>
+            <a th:href="@{/serials}">Wróć do listy</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
